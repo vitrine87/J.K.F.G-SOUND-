@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- SEO & Meta -->
+    <title>J.K.F.G SOUND | Engenharia Acústica & Performance</title>
+    <meta name="description" content="Especialistas em engenharia de som premium, alinhamento RTA e projetos de alta fidelidade automotiva.">
+    <meta name="theme-color" content="#050510">
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="J.K.F.G SOUND | Engenharia Acústica">
+    <meta property="og:description" content="Alinhamento preciso, DSP avançado e projetos sob medida.">
+    <meta property="og:url"         content="https://jkfgsound.com.br">
+    <meta property="og:image"       content="https://jkfgsound.com.br/og-image.jpg">
+    <meta name="twitter:card"       content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23050510'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%2300f3ff' font-family='sans-serif' font-weight='bold'>J</text></svg>">
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com;
+        style-src  'self' 'unsafe-inline' fonts.googleapis.com cdnjs.cloudflare.com;
+        font-src   'self' fonts.gstatic.com cdnjs.cloudflare.com data:;
+        img-src    'self' data: blob: https: via.placeholder.com images.unsplash.com *.supabase.co *.supabase.in;
+        connect-src 'self' *.supabase.co *.supabase.in wss://*.supabase.co;
+        media-src  'self' blob:;
+        worker-src blob:;
+    ">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ════════════════════════════════════════════════
+         SPLASH / LOADER
+    ════════════════════════════════════════════════ -->
+    <div id="loader" role="status" aria-label="Carregando sistema">
+        <div class="loader-ring">
+            <div class="loader-ring-inner"></div>
+        </div>
+        <p class="loader-label">INICIALIZANDO SISTEMA...</p>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════
+         BACKGROUND 3D ANIMADO
+    ════════════════════════════════════════════════ -->
+    <div id="animated-bg" aria-hidden="true">
+        <canvas id="bg-canvas"></canvas>
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         HEADER PRINCIPAL
+    ════════════════════════════════════════════════ -->
+    <header class="main-header" role="banner">
+        <div class="container navbar-simple">
+
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#view-home"
+                   data-nav="home"
+                   aria-label="J.K.F.G Sound — Página inicial">
+                    <span class="logo-glitch" data-text="J.K.F.G">J.K.F.G</span>
+                    <span class="logo-accent">SOUND</span>
+                </a>
+            </div>
+
+            <!-- Botão Acesso Técnico (Admin) -->
+            <button class="btn-icon-only"
+                    id="btn-admin-access"
+                    aria-label="Acesso técnico — área restrita"
+                    title="Acesso Técnico">
+                <i class="fas fa-fingerprint" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- ════════════════════════════════════════════════
+         NAVEGAÇÃO FLUTUANTE (ISLAND NAV)
+    ════════════════════════════════════════════════ -->
+    <nav class="floating-nav" role="navigation" aria-label="Navegação principal">
+        <a href="#view-home"
+           class="nav-item active"
+           data-nav="home"
+           aria-current="page">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>INÍCIO</span>
+        </a>
+        <a href="#view-store"
+           class="nav-item"
+           data-nav="store">
+            <i class="fas fa-microchip" aria-hidden="true"></i>
+            <span>VITRINE</span>
+        </a>
+        <a href="#view-gallery"
+           class="nav-item"
+           data-nav="gallery">
+            <i class="fas fa-images" aria-hidden="true"></i>
+            <span>PROJETOS</span>
+        </a>
+        <a href="#view-services"
+           class="nav-item"
+           data-nav="services">
+            <i class="fas fa-tools" aria-hidden="true"></i>
+            <span>SERVIÇOS</span>
+        </a>
+        <a href="#view-tracker"
+           class="nav-item"
+           data-nav="tracker">
+            <i class="fas fa-crosshairs" aria-hidden="true"></i>
+            <span>RASTREIO</span>
+        </a>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════
+         CONTEÚDO PRINCIPAL (SPA VIEWS)
+    ════════════════════════════════════════════════ -->
+    <main id="main-content" role="main">
+
+        <!-- ─────────────────────────────────────────
+             VIEW: HOME
+        ───────────────────────────────────────── -->
+        <section id="view-home" class="page-section active-view" aria-label="Página inicial">
+            <div class="hero-container container">
+
+                <div class="hero-tech-lines" aria-hidden="true">
+                    <span class="line-vertical"></span>
+                    <div class="status-box">
+                        <span class="dot pulse"></span>
+                        <span class="status-text">SYSTEM: OPTIMIZED</span>
+                    </div>
+                </div>
+
+                <div class="hero-content">
+
+                    <!-- Título com estilo glitch duplo (cyan + purple) -->
+                    <div class="title-wrapper">
+                        <h1 class="hero-title-glitch" aria-label="J.K.F.G Sound">
+                            <span class="glitch-layer glitch-layer--cyan"  aria-hidden="true">J.K.F.G<br>SOUND</span>
+                            <span class="glitch-layer glitch-layer--main">J.K.F.G<br>SOUND</span>
+                            <span class="glitch-layer glitch-layer--purple" aria-hidden="true">J.K.F.G<br>SOUND</span>
+                        </h1>
+                        <h2 class="outline-text">PERFORMANCE SONORA DE ELITE</h2>
+                    </div>
+
+                    <p class="hero-description">
+                        Alinhamento preciso, processamento DSP avançado e projetos sob medida
+                        para quem não aceita menos que a perfeição acústica.
+                    </p>
+
+                    <div class="hero-btns-group">
+                        <button class="btn-neon" id="btn-open-orcamento" aria-haspopup="dialog">
+                            SOLICITAR ORÇAMENTO
+                        </button>
+                        <div class="hero-actions-secondary">
+                            <button class="btn-text-only" data-nav="gallery">
+                                VER PROJETOS <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <button class="btn-outline" id="btn-open-agendamento" aria-haspopup="dialog">
+                                AGENDAR SERVIÇO
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-indicator" data-nav="store" role="button" tabindex="0" aria-label="Rolar para a vitrine">
+                    <span class="scroll-text">SCROLL TO EXPLORE</span>
+                    <div class="mouse-icon" aria-hidden="true">
+                        <div class="wheel"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: VITRINE / STORE
+        ───────────────────────────────────────── -->
+        <section id="view-store" class="page-section" aria-label="Vitrine de produtos">
+            <div class="container">
+                <header class="section-header">
+                    <div class="header-line" aria-hidden="true"></div>
+                    <h2 class="text-neon">VITRINE PREMIUM</h2>
+
+                    <div class="search-container glass-morph" role="search">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                            <input type="text"
+                                   id="product-search"
+                                   placeholder="O que você procura? (Ex: Subwoofer 12, Cabo RCA...)"
+                                   aria-label="Buscar produtos"
+                                   autocomplete="off">
+                        </div>
+                        <button class="btn-search-action" id="btn-search" aria-label="Executar busca">
+                            BUSCAR
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Filtros por categoria -->
+                <div class="filter-scroll-container" role="group" aria-label="Filtrar por categoria">
+                    <div class="filter-controls extended">
+                        <button class="chip active" data-filter="all"         aria-pressed="true"><i class="fas fa-th" aria-hidden="true"></i> TODOS</button>
+                        <button class="chip"         data-filter="amplificadores" aria-pressed="false">AMPLIFICADORES</button>
+                        <button class="chip"         data-filter="alto-falantes"  aria-pressed="false">ALTO-FALANTES</button>
+                        <button class="chip"         data-filter="radio"          aria-pressed="false">RÁDIO AUTOMOTIVO</button>
+                        <button class="chip"         data-filter="processadores"  aria-pressed="false">PROCESSADORES (DSP)</button>
+                        <button class="chip"         data-filter="midrange"       aria-pressed="false">MIDRANGE/TWEETER</button>
+                        <button class="chip"         data-filter="cabos"          aria-pressed="false">CABEAMENTO</button>
+                        <button class="chip"         data-filter="baterias"       aria-pressed="false">BATERIAS</button>
+                        <button class="chip"         data-filter="tratamento"     aria-pressed="false">MANTA ACÚSTICA</button>
+                        <button class="chip"         data-filter="fontes"         aria-pressed="false">FONTES</button>
+                        <button class="chip"         data-filter="multimidia"     aria-pressed="false">MULTIMÍDIA</button>
+                        <button class="chip"         data-filter="acessorios"     aria-pressed="false">ACESSÓRIOS</button>
+                    </div>
+                </div>
+
+                <!-- Grid de produtos -->
+                <div class="masonry-grid" id="store-grid" aria-live="polite" aria-label="Lista de produtos">
+                    <div class="loading-placeholder" aria-busy="true">
+                        <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+                        <span>SINCRONIZANDO BANCO DE DADOS...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: GALERIA / PROJETOS
+        ───────────────────────────────────────── -->
+        <section id="view-gallery" class="page-section" aria-label="Galeria de projetos">
+            <div class="container">
+                <header class="section-header">
+                    <div class="header-line" aria-hidden="true"></div>
+                    <h2 class="section-title text-neon">PROJETOS JKFG SOUND</h2>
+                </header>
+                <div id="gallery-grid" aria-live="polite" aria-label="Projetos realizados"></div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: SERVIÇOS
+        ───────────────────────────────────────── -->
+        <section id="view-services" class="page-section" aria-label="Serviços oferecidos">
+            <div class="container">
+                <header class="section-header">
+                    <div class="header-line" aria-hidden="true"></div>
+                    <h2 class="text-neon">ENGENHARIA &amp; SERVIÇOS</h2>
+                </header>
+
+                <div class="services-grid">
+
+                    <article class="service-card glass-morph">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Alinhamento RTA &amp; DSP</h3>
+                        <p>Calibração via software para resposta de frequência plana e palco sonoro impecável.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Correção de Tempo (T.A)</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Equalização Paramétrica</li>
+                        </ul>
+                        <button class="btn-outline service-cta" id="btn-agendar-rta" aria-haspopup="dialog">
+                            AGENDAR RTA
+                        </button>
+                    </article>
+
+                    <article class="service-card glass-morph">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Projetos Customizados</h3>
+                        <p>Fabricação em acrílico, MDF naval e acabamentos premium integrados ao veículo.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Colunas para Midrange</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Caixas Calculadas</li>
+                        </ul>
+                        <button class="btn-outline service-cta" id="btn-orcamento-projeto" aria-haspopup="dialog">
+                            SOLICITAR PROJETO
+                        </button>
+                    </article>
+
+                    <article class="service-card glass-morph">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Tratamento Acústico</h3>
+                        <p>Redução de ruído de rodagem e cancelamento de vibrações estruturais.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Mantas Butílicas</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Barreiras de Espuma</li>
+                        </ul>
+                        <button class="btn-outline service-cta" id="btn-orcamento-acustico" aria-haspopup="dialog">
+                            SOLICITAR ORÇAMENTO
+                        </button>
+                    </article>
+
+                </div>
+
+                <!-- FAQ integrado aos serviços -->
+                <div class="faq-section">
+                    <h3 class="faq-title text-neon">CENTRAL TÉCNICA (FAQ)</h3>
+                    <div class="faq-grid">
+                        <details class="faq-item glass-morph">
+                            <summary>POR QUE MEU CARRO PRECISA DE ALINHAMENTO RTA?</summary>
+                            <p>O RTA (Real Time Analyzer) permite identificar picos e cancelamentos acústicos causados pela cabine do veículo, garantindo que o áudio chegue aos seus ouvidos com a máxima fidelidade original.</p>
+                        </details>
+                        <details class="faq-item glass-morph">
+                            <summary>QUAL A DIFERENÇA ENTRE MDF NAVAL E ACRÍLICO?</summary>
+                            <p>O MDF naval oferece maior rigidez estrutural e resistência à umidade, ideal para graves. O acrílico permite visualização interna e iluminação técnica personalizada, ideal para acabamento estético.</p>
+                        </details>
+                        <details class="faq-item glass-morph">
+                            <summary>VOCÊS FAZEM PROJETOS PARA ELÉTRICOS/HÍBRIDOS?</summary>
+                            <p>Sim. Utilizamos cabeamento específico e respeitamos o sistema de baixa tensão do veículo para não interferir na garantia ou autonomia.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: TRACKER — STATUS DO PROJETO
+        ───────────────────────────────────────── -->
+        <section id="view-tracker" class="page-section" aria-label="Rastreamento de projeto">
+            <div class="container">
+                <header class="section-header">
+                    <div class="header-line" aria-hidden="true"></div>
+                    <h2 class="text-neon">TRACK YOUR PROJECT</h2>
+                    <p>ACOMPANHE A EVOLUÇÃO DO SEU PROJETO EM TEMPO REAL</p>
+                </header>
+
+                <div class="tracker-box glass-morph">
+                    <label for="track-id" class="sr-only">Código do projeto (ex: JK-A1B2C3)</label>
+                    <input type="text"
+                           id="track-id"
+                           placeholder="INSIRA O CÓDIGO DO PROJETO (Ex: JK-A1B2C3)"
+                           maxlength="10"
+                           autocomplete="off"
+                           aria-label="Código do projeto">
+                    <button id="btn-track-search" class="btn-neon" aria-label="Consultar status do projeto">
+                        CONSULTAR STATUS
+                    </button>
+                </div>
+
+                <div id="tracker-result" class="tracker-display" style="display:none;" aria-live="polite">
+                    <div class="status-header">
+                        <div id="status-indicator-dot" class="status-dot yellow" aria-hidden="true"></div>
+                        <h4 id="status-title">SOLICITAÇÃO EM ANÁLISE</h4>
+                    </div>
+
+                    <div class="status-steps" role="list" aria-label="Etapas do projeto">
+                        <div class="step" data-step="1" role="listitem">RECEBIDO</div>
+                        <div class="step" data-step="2" role="listitem">EM ANÁLISE</div>
+                        <div class="step" data-step="3" role="listitem">CONFIRMADO</div>
+                        <div class="step" data-step="4" role="listitem">EM EXECUÇÃO</div>
+                        <div class="step" data-step="5" role="listitem">FINALIZADO</div>
+                    </div>
+
+                    <div class="owner-response-box glass-morph">
+                        <span class="response-label">
+                            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                            FEEDBACK TÉCNICO:
+                        </span>
+                        <p id="response-text">Aguardando avaliação do especialista...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: ADMIN — PAINEL DE CONTROLE
+             (Visível apenas quando logado)
+        ───────────────────────────────────────── -->
+        <section id="view-admin" class="page-section" aria-label="Painel de controle administrativo">
+            <div class="container">
+                <header class="section-header admin-header">
+                    <div class="header-left">
+                        <h2 class="text-neon">CONTROL PANEL</h2>
+                        <p class="status-indicator">
+                            <span class="dot pulse" aria-hidden="true"></span>
+                            <span>LIVE SYSTEM MONITORING</span>
+                        </p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-showroom-trigger" id="btn-enter-showroom" aria-label="Ativar modo showroom">
+                            <i class="fas fa-desktop" aria-hidden="true"></i> MODO SHOWROOM
+                        </button>
+                        <button class="btn-outline btn-sm" id="btn-logout" aria-label="Encerrar sessão">
+                            LOGOUT
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Estatísticas -->
+                <div class="admin-stats-grid" aria-label="Resumo do sistema">
+                    <div class="stat-card glass-morph">
+                        <span class="stat-label">LEADS PENDENTES</span>
+                        <span class="stat-value text-neon" id="count-leads" aria-live="polite">0</span>
+                    </div>
+                    <div class="stat-card glass-morph">
+                        <span class="stat-label">AGENDAMENTOS/MÊS</span>
+                        <span class="stat-value" style="color: var(--neon-purple);" id="count-agendamentos" aria-live="polite">0</span>
+                    </div>
+                    <div class="stat-card glass-morph">
+                        <span class="stat-label">RTA REALIZADOS</span>
+                        <span class="stat-value" id="count-rta" aria-live="polite">0</span>
+                    </div>
+                </div>
+
+                <!-- ── AÇÕES RÁPIDAS DO PAINEL ── -->
+                <div class="admin-action-row" role="group" aria-label="Ações do painel">
+
+                    <button id="btn-admin-add-product"
+                            class="admin-action-card action-cyan"
+                            aria-haspopup="dialog"
+                            aria-label="Abrir formulário de cadastro de produto">
+                        <div class="aac-icon" aria-hidden="true">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="aac-text">
+                            <span class="aac-title">NOVO PRODUTO</span>
+                            <span class="aac-sub">Cadastrar na vitrine</span>
+                        </div>
+                        <i class="fas fa-chevron-right aac-arrow" aria-hidden="true"></i>
+                    </button>
+
+                    <button id="btn-admin-add-projeto"
+                            class="admin-action-card action-purple"
+                            aria-haspopup="dialog"
+                            aria-label="Abrir formulário de projeto para galeria">
+                        <div class="aac-icon" aria-hidden="true">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="aac-text">
+                            <span class="aac-title">NOVO PROJETO</span>
+                            <span class="aac-sub">Publicar na galeria</span>
+                        </div>
+                        <i class="fas fa-chevron-right aac-arrow" aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+                <!-- FABs flutuantes (atalho quando o painel está com scroll) -->
+                <button id="admin-add-product-fab"
+                        class="fab-button fab-product"
+                        title="Novo Produto"
+                        aria-label="Cadastrar novo produto na vitrine"
+                        aria-haspopup="dialog">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                </button>
+
+                <button id="admin-add-projeto-fab"
+                        class="fab-button fab-gallery"
+                        title="Novo Projeto"
+                        aria-label="Adicionar projeto à galeria"
+                        aria-haspopup="dialog">
+                    <i class="fas fa-images" aria-hidden="true"></i>
+                </button>
+
+                <!-- ── MODAL INLINE: Cadastro de Produto ── -->
+                <div id="admin-modal-overlay"
+                     class="admin-modal-wrapper"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="admin-modal-title"
+                     style="display:none;">
+                    <div class="admin-modal-content glass-morph">
+                        <div class="modal-header">
+                            <h3 id="admin-modal-title">
+                                <i class="fas fa-box-open" aria-hidden="true"></i>
+                                CADASTRO DE PRODUTO (VITRINE)
+                            </h3>
+                            <button class="close-modal"
+                                    id="btn-close-admin-modal"
+                                    aria-label="Fechar cadastro de produto">
+                                &times;
+                            </button>
+                        </div>
+
+                        <form id="form-cadastro-produto" novalidate>
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label for="prod-nome">NOME DO PRODUTO</label>
+                                    <input type="text" id="prod-nome" placeholder="Ex: Subwoofer Ground Zero 12 Pol" required autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-sku">CÓDIGO (SKU)</label>
+                                    <input type="text" id="prod-sku" placeholder="Ex: GZ-12-RED" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-marca">MARCA</label>
+                                    <input type="text" id="prod-marca" placeholder="Ex: Ground Zero" autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prod-categoria">CATEGORIA</label>
+                                    <select id="prod-categoria">
+                                        <option value="amplificadores">AMPLIFICADORES</option>
+                                        <option value="alto-falantes">ALTO-FALANTES</option>
+                                        <option value="processadores">PROCESSADORES (DSP)</option>
+                                        <option value="midrange">MIDRANGE/TWEETER</option>
+                                        <option value="radio">RÁDIO AUTOMOTIVO</option>
+                                        <option value="multimidia">MULTIMÍDIA</option>
+                                        <option value="cabos">CABOS</option>
+                                        <option value="baterias">BATERIAS</option>
+                                        <option value="fontes">FONTES</option>
+                                        <option value="tratamento">MANTA ACÚSTICA</option>
+                                        <option value="acessorios">ACESSÓRIOS</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-preco">PREÇO (R$)</label>
+                                    <input type="number" step="0.01" min="0" id="prod-preco" placeholder="0,00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-estoque">ESTOQUE (QTD)</label>
+                                    <input type="number" min="0" id="prod-estoque" placeholder="0">
+                                </div>
+                            </div>
+
+                            <!-- Upload de imagem -->
+                            <div class="image-upload-section glass-morph-inset">
+                                <span class="section-label">IMAGEM DO PRODUTO</span>
+                                <div class="upload-tabs" role="tablist">
+                                    <button type="button"
+                                            class="tab-btn active"
+                                            id="tab-upload"
+                                            role="tab"
+                                            aria-selected="true"
+                                            aria-controls="container-upload">
+                                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> ENVIAR ARQUIVO
+                                    </button>
+                                    <button type="button"
+                                            class="tab-btn"
+                                            id="tab-url"
+                                            role="tab"
+                                            aria-selected="false"
+                                            aria-controls="container-url">
+                                        <i class="fas fa-link" aria-hidden="true"></i> LINK EXTERNO
+                                    </button>
+                                </div>
+
+                                <div id="container-upload"
+                                     class="drop-zone"
+                                     role="tabpanel"
+                                     aria-labelledby="tab-upload">
+                                    <i class="fas fa-images" aria-hidden="true"></i>
+                                    <span id="file-label">CLIQUE AQUI PARA SELECIONAR A FOTO</span>
+                                    <input type="file"
+                                           id="file-input"
+                                           accept="image/jpeg,image/png,image/webp,image/gif"
+                                           aria-label="Selecionar imagem do produto">
+                                </div>
+
+                                <div id="container-url"
+                                     role="tabpanel"
+                                     aria-labelledby="tab-url"
+                                     style="display:none;">
+                                    <input type="url"
+                                           id="prod-url"
+                                           placeholder="https://exemplo.com/foto.jpg"
+                                           class="full-input"
+                                           aria-label="URL externa da imagem">
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-15">
+                                <label for="prod-desc">ESPECIFICAÇÕES TÉCNICAS (RESUMO)</label>
+                                <textarea id="prod-desc" rows="3" placeholder="Ex: Potência: 500W RMS | Impedância: 4 Ohms..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn-clear" id="btn-form-reset">LIMPAR</button>
+                                <button type="submit" class="btn-save" id="btn-form-submit">
+                                    <i class="fas fa-save" aria-hidden="true"></i> SALVAR NO SISTEMA
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- /MODAL INLINE PRODUTO -->
+
+                <!-- RTA Monitor -->
+                <div class="admin-card rta-monitor full-width">
+                    <div class="card-label">FREQUENCY ANALYZER (RTA)</div>
+                    <div class="rta-container">
+                        <canvas id="rta-canvas" aria-label="Analisador de espectro de frequência em tempo real"></canvas>
+                        <div class="rta-overlay-grid" aria-hidden="true"></div>
+                    </div>
+                    <div class="rta-controls">
+                        <button id="btn-start-rta" class="btn-neon-sm" aria-pressed="false">
+                            ATIVAR CAPTURA
+                        </button>
+                        <span id="rta-status" class="tech-detail" aria-live="polite">MIC: STANDBY</span>
+                    </div>
+                </div>
+
+                <!-- Tabela de Leads / Agendamentos -->
+                <div class="admin-card full-width">
+                    <div class="card-label">SOLICITAÇÕES E AGENDAMENTOS</div>
+                    <div class="leads-table-wrapper">
+                        <table class="leads-table" role="table" aria-label="Lista de leads e agendamentos">
+                            <thead>
+                                <tr>
+                                    <th scope="col">STATUS</th>
+                                    <th scope="col">CLIENTE</th>
+                                    <th scope="col">SERVIÇO</th>
+                                    <th scope="col">DATA/REF</th>
+                                    <th scope="col">AÇÕES</th>
+                                </tr>
+                            </thead>
+                            <!-- ID CORRIGIDO: leads-list-container (alinhado com script.js) -->
+                            <tbody id="leads-list-container" aria-live="polite">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────
+             VIEW: SHOWROOM — MODO IMERSIVO
+        ───────────────────────────────────────── -->
+        <section id="view-showroom"
+                 class="page-section showroom-overlay"
+                 aria-label="Modo showroom imersivo">
+
+            <button class="exit-showroom"
+                    id="btn-exit-showroom"
+                    aria-label="Sair do modo showroom">
+                <i class="fas fa-times" aria-hidden="true"></i> SAIR DO MODO DEMO
+            </button>
+
+            <div class="showroom-container">
+                <div class="showroom-visualizer">
+                    <div class="showroom-label">
+                        <span class="text-neon">LIVE SPECTRUM ANALYZER</span>
+                        <p>ENGENHARIA ACÚSTICA EM TEMPO REAL</p>
+                    </div>
+                    <canvas id="rta-canvas-showroom" aria-label="Spectrum analyzer showroom"></canvas>
+                    <div class="frequency-labels" aria-hidden="true">
+                        <span>20Hz</span>
+                        <span>100Hz</span>
+                        <span>1kHz</span>
+                        <span>10kHz</span>
+                        <span>20kHz</span>
+                    </div>
+                </div>
+
+                <div class="showroom-gallery">
+                    <div class="showroom-label">
+                        <span class="text-neon">PREMIUM PROJECTS</span>
+                    </div>
+                    <div id="showroom-carousel" class="carousel-container" aria-label="Carrossel de projetos">
+                        <div class="showroom-card active">
+                            <img src="https://images.unsplash.com/photo-1616438662551-16982462e49c?q=80&w=1000"
+                                 alt="Projeto AUDI RS6 — Alinhamento DSP completo">
+                            <div class="project-info-mini">
+                                <h4>AUDI RS6 | FULL DSP ALIGNMENT</h4>
+                                <p>PROJETO REFERÊNCIA J.K.F.G</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showroom-footer" aria-hidden="true">
+                <div class="scrolling-ticker">
+                    <span>SISTEMA ATIVO...</span>
+                    <span>ALINHAMENTO RTA DISPONÍVEL...</span>
+                    <span>PROJETOS CUSTOMIZADOS...</span>
+                    <span>J.K.F.G SOUND — HIGH END AUDIO...</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ════════════════════════════════════════════════
+         RODAPÉ
+    ════════════════════════════════════════════════ -->
+    <footer class="main-footer" role="contentinfo">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <div class="logo-small">J.K.F.G <span class="text-neon">SOUND</span></div>
+                <p>Engenharia sonora para quem busca a máxima fidelidade acústica.
+                   Projetos calculados e executados com precisão cirúrgica.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>CONTATO TÉCNICO</h4>
+                <p>
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <a href="tel:+5511999999999" aria-label="Ligar via WhatsApp">(11) 99999-9999</a>
+                </p>
+                <p>
+                    <i class="far fa-envelope" aria-hidden="true"></i>
+                    <a href="mailto:contato@jkfgsound.com.br" aria-label="Enviar e-mail">contato@jkfgsound.com.br</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 J.K.F.G SOUND | HIGH-END AUDIO ENGINEERING</p>
+        </div>
+    </footer>
+
+    <!-- ════════════════════════════════════════════════
+         MODALS GLOBAIS
+    ════════════════════════════════════════════════ -->
+
+    <!-- Modal: Solicitar Orçamento -->
+    <div id="modal-orcamento"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-orcamento-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph">
+            <button class="modal-close"
+                    data-close-modal="modal-orcamento"
+                    aria-label="Fechar modal de orçamento">
+                &times;
+            </button>
+            <h3 id="modal-orcamento-title">SOLICITAR ORÇAMENTO</h3>
+
+            <form id="form-orcamento" novalidate>
+                <div class="input-row">
+                    <div class="form-field">
+                        <label for="orc-nome" class="sr-only">Seu nome</label>
+                        <input type="text" id="orc-nome" name="nome" placeholder="SEU NOME" required autocomplete="name">
+                    </div>
+                    <div class="form-field">
+                        <label for="orc-contato" class="sr-only">WhatsApp ou celular</label>
+                        <input type="tel" id="orc-contato" name="contato" placeholder="WHATSAPP / CELULAR" required autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="select-wrapper">
+                    <label for="orc-categoria">QUAL O SEU INTERESSE?</label>
+                    <select id="orc-categoria" name="categoria_servico" required>
+                        <option value="" disabled selected>SELECIONE UMA OPÇÃO</option>
+                        <option value="rta">ALINHAMENTO RTA / DSP</option>
+                        <option value="instalacao">INSTALAÇÃO COMPLETA</option>
+                        <option value="manutencao">MANUTENÇÃO / REPARO</option>
+                        <option value="estrutura">CONFECÇÃO DE ESTRUTURA (MDF/ACRÍLICO)</option>
+                    </select>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <label for="file-orc" class="file-label">
+                        <i class="fas fa-camera" aria-hidden="true"></i>
+                        <span>ANEXAR FOTO DO CARRO OU PROJETO</span>
+                    </label>
+                    <input type="file"
+                           id="file-orc"
+                           name="foto_ref"
+                           accept="image/jpeg,image/png,image/webp"
+                           aria-label="Foto de referência do veículo ou projeto">
+                </div>
+
+                <div class="form-field">
+                    <label for="orc-mensagem" class="sr-only">Descrição do projeto</label>
+                    <textarea id="orc-mensagem"
+                              name="mensagem"
+                              placeholder="DESCREVA OS EQUIPAMENTOS QUE JÁ POSSUI OU O OBJETIVO DO PROJETO..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-neon full-width" id="btn-submit-orcamento">
+                    SOLICITAR ORÇAMENTO TÉCNICO
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Agendar Horário -->
+    <div id="modal-agendamento"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-agendamento-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph">
+            <button class="modal-close"
+                    data-close-modal="modal-agendamento"
+                    aria-label="Fechar modal de agendamento">
+                &times;
+            </button>
+            <h3 id="modal-agendamento-title">AGENDAR HORÁRIO</h3>
+
+            <form id="form-agendamento" novalidate>
+                <div class="form-field">
+                    <label for="age-nome" class="sr-only">Nome completo</label>
+                    <input type="text" id="age-nome" name="nome" placeholder="NOME COMPLETO" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                    <label for="age-contato" class="sr-only">Telefone de contato</label>
+                    <input type="tel" id="age-contato" name="contato" placeholder="TELEFONE DE CONTATO" required autocomplete="tel">
+                </div>
+
+                <div class="calendar-input-wrapper">
+                    <label for="age-data">
+                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                        SELECIONE O DIA
+                    </label>
+                    <input type="date" id="age-data" name="data_reserva" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="age-servico" class="sr-only">Serviço desejado</label>
+                    <select id="age-servico" name="servico_agendado" required>
+                        <option value="rta">SOMENTE ALINHAMENTO RTA</option>
+                        <option value="diagnostico">DIAGNÓSTICO DE RUÍDO/FALHA</option>
+                        <option value="manutencao">MANUTENÇÃO / REPARO</option>
+                        <option value="instalacao">INSTALAÇÃO COMPLETA</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-neon full-width" id="btn-submit-agendamento">
+                    RESERVAR DATA
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Resposta Admin ao Cliente -->
+    <div id="modal-resposta-admin"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-resposta-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph admin-border">
+            <button class="modal-close"
+                    data-close-modal="modal-resposta-admin"
+                    aria-label="Fechar modal de resposta">
+                &times;
+            </button>
+            <h3 id="modal-resposta-title">ENVIAR FEEDBACK AO CLIENTE</h3>
+            <p class="tech-detail">O CLIENTE VERÁ ESTA RESPOSTA AO CONSULTAR O ID</p>
+
+            <form id="form-resposta-admin" novalidate>
+                <!-- ID CORRIGIDO: reply-lead-id (alinhado com script.js) -->
+                <input type="hidden" id="reply-lead-id">
+
+                <div class="select-wrapper">
+                    <label for="reply-status-select">ATUALIZAR STATUS DO PROJETO:</label>
+                    <!-- ID CORRIGIDO: reply-status-select (alinhado com script.js) -->
+                    <select id="reply-status-select" class="status-badge">
+                        <option value="yellow">EM ANÁLISE (AMARELO)</option>
+                        <option value="blue">CONFIRMADO / EM EXECUÇÃO (AZUL)</option>
+                        <option value="green">FINALIZADO / ENTREGUE (VERDE)</option>
+                        <option value="red">CANCELADO / RECUSADO (VERMELHO)</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="reply-message">MENSAGEM TÉCNICA:</label>
+                    <!-- ID CORRIGIDO: reply-message (alinhado com script.js) -->
+                    <textarea id="reply-message"
+                              rows="4"
+                              placeholder="Escreva aqui a orientação técnica, orçamento aprovado ou confirmação de horário..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn-neon full-width" id="btn-submit-resposta">
+                    ATUALIZAR STATUS E ENVIAR
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Sucesso — Código de Rastreio -->
+    <div id="modal-sucesso"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-sucesso-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph modal-sucesso-content">
+            <button class="modal-close"
+                    data-close-modal="modal-sucesso"
+                    aria-label="Fechar confirmação">
+                &times;
+            </button>
+
+            <i class="fas fa-check-circle modal-sucesso-icon" aria-hidden="true"></i>
+            <h3 id="modal-sucesso-title" class="modal-sucesso-title">TRANSMISSÃO CONCLUÍDA</h3>
+            <p class="modal-sucesso-desc">
+                Sua solicitação foi registrada. Guarde o código abaixo para acompanhar
+                a evolução técnica do seu projeto:
+            </p>
+
+            <div class="tracker-code-box" aria-live="assertive">
+                <span id="display-tracker-code" aria-label="Código de rastreio"></span>
+            </div>
+
+            <p class="tech-detail modal-sucesso-hint">
+                Use este código no painel "RASTREIO" no menu principal.
+            </p>
+
+            <button class="btn-neon full-width btn-copy-close"
+                    id="btn-copy-and-close"
+                    aria-label="Copiar código e fechar">
+                <i class="fas fa-copy" aria-hidden="true"></i> COPIAR CÓDIGO E FECHAR
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Login Admin -->
+    <div id="modal-login-admin"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-login-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph admin-border">
+            <button class="modal-close"
+                    data-close-modal="modal-login-admin"
+                    aria-label="Fechar login administrativo">
+                &times;
+            </button>
+
+            <h3 id="modal-login-title">SYSTEM OVERRIDE</h3>
+            <span class="tech-detail" style="color: var(--neon-red); margin-bottom: 20px; display:block;">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                ACESSO RESTRITO A ENGENHEIROS
+            </span>
+
+            <form id="form-login-admin" novalidate>
+                <div class="field-group">
+                    <label for="admin-email">CREDENCIAIS DE OPERADOR (E-MAIL)</label>
+                    <input type="email"
+                           id="admin-email"
+                           name="admin_email"
+                           placeholder="admin@jkfgsound.com.br"
+                           required
+                           autocomplete="username">
+                </div>
+
+                <div class="field-group">
+                    <label for="admin-password">CHAVE DE ENCRIPTAÇÃO (SENHA)</label>
+                    <input type="password"
+                           id="admin-password"
+                           name="admin_password"
+                           placeholder="••••••••"
+                           required
+                           autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn-neon full-width" id="btn-submit-login" style="margin-top: 15px;">
+                    <i class="fas fa-fingerprint" aria-hidden="true"></i> AUTENTICAR
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Projeto à Galeria (Admin) -->
+    <div id="modal-add-projeto"
+         class="modal-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-projeto-title"
+         aria-hidden="true">
+        <div class="modal-content glass-morph admin-border">
+            <button class="modal-close"
+                    data-close-modal="modal-add-projeto"
+                    aria-label="Fechar modal de projeto">
+                &times;
+            </button>
+
+            <h3 id="modal-projeto-title">
+                <i class="fas fa-images" aria-hidden="true" style="color:var(--neon-purple);margin-right:10px;"></i>
+                ADICIONAR PROJETO À GALERIA
+            </h3>
+
+            <form id="form-add-projeto" novalidate>
+
+                <div class="field-group">
+                    <label for="proj-titulo">TÍTULO DO PROJETO</label>
+                    <input type="text"
+                           id="proj-titulo"
+                           placeholder="Ex: BMW 320i | Full DSP + Tratamento Acústico"
+                           required
+                           autocomplete="off">
+                </div>
+
+                <div class="field-group">
+                    <label for="proj-descricao">DESCRIÇÃO TÉCNICA</label>
+                    <input type="text"
+                           id="proj-descricao"
+                           placeholder="Ex: Processador JL Audio, 4 vias ativas, RTA calibrado"
+                           autocomplete="off">
+                </div>
+
+                <!-- Imagem do projeto -->
+                <div class="image-upload-section glass-morph-inset">
+                    <span class="section-label">FOTO DO PROJETO</span>
+                    <div class="upload-tabs" role="tablist">
+                        <button type="button"
+                                class="tab-btn active"
+                                id="tab-proj-upload"
+                                role="tab"
+                                aria-selected="true"
+                                aria-controls="container-proj-upload">
+                            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> ENVIAR ARQUIVO
+                        </button>
+                        <button type="button"
+                                class="tab-btn"
+                                id="tab-proj-url"
+                                role="tab"
+                                aria-selected="false"
+                                aria-controls="container-proj-url">
+                            <i class="fas fa-link" aria-hidden="true"></i> LINK EXTERNO
+                        </button>
+                    </div>
+
+                    <div id="container-proj-upload" class="drop-zone" role="tabpanel">
+                        <i class="fas fa-images" aria-hidden="true"></i>
+                        <span id="proj-file-label">CLIQUE AQUI PARA SELECIONAR A FOTO</span>
+                        <input type="file"
+                               id="proj-file-input"
+                               accept="image/jpeg,image/png,image/webp,image/gif"
+                               aria-label="Selecionar foto do projeto">
+                    </div>
+
+                    <div id="container-proj-url" role="tabpanel" style="display:none;">
+                        <input type="url"
+                               id="proj-url"
+                               placeholder="https://exemplo.com/foto-projeto.jpg"
+                               class="full-input"
+                               aria-label="URL externa da imagem">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-neon full-width" style="margin-top:20px;">
+                    <i class="fas fa-save" aria-hidden="true"></i> PUBLICAR NA GALERIA
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         TOAST CONTAINER (criado via JS, declarado aqui para semântica)
+    ════════════════════════════════════════════════ -->
+    <div id="toast-container"
+         role="region"
+         aria-label="Notificações do sistema"
+         aria-live="polite"
+         aria-atomic="false">
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         SCRIPTS — Supabase SDK carregado UMA única vez
+         (CORRIGIDO: era duplicado no HTML original)
+    ════════════════════════════════════════════════ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"         defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+</html>
